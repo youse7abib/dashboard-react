@@ -7,13 +7,16 @@ import { CommandPalette } from './CommandPalette';
 import { useAppData } from '../../state/app-data';
 import { Button } from '../ui/Button';
 import { Skeleton } from '../ui/Skeleton';
+import { BrandMark } from '../BrandMark';
+import { NOT_FOUND_META, PAGE_META, metaTitle } from './nav';
+import { usePageMeta } from '../../lib/page-meta';
 
 const LoadingScreen = () => (
   <div className="shell">
     <aside className="sidebar sidebar-static">
       <div className="sidebar-head">
         <div className="brand">
-          <span className="brand-mark">M</span>
+          <BrandMark />
           <span className="brand-text">
             <span className="brand-name">Meridian</span>
             <span className="brand-sub">Operations console</span>
@@ -51,6 +54,8 @@ export const AppShell = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const location = useLocation();
+  const routeMeta = PAGE_META[location.pathname] ?? NOT_FOUND_META;
+  usePageMeta({ title: metaTitle(routeMeta), description: routeMeta.description });
 
   useEffect(() => {
     setDrawerOpen(false);

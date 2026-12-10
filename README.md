@@ -49,3 +49,15 @@ Because the store is local, the sign-in screen is a gate for the demo rather tha
 ## Deploying
 
 The site is built with `base: '/dashboard-react/'` in `vite.config.ts`, which matches the GitHub Pages project path. The built files are published from the `gh-pages` branch, with a copy of `index.html` as `404.html` so deep links such as `/dashboard-react/products` resolve to the app instead of a Pages error page.
+
+## Identity and sharing
+
+`public/` holds the icon set: `favicon.svg` (the mark on the accent tile), `favicon.ico` with 16, 32 and 48 px layers, `favicon-16.png` and `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` with the mark inside the maskable safe area, and `site.webmanifest` for an installed app. `og.png` is the 1200x630 share image used by the Open Graph and Twitter tags in `index.html`.
+
+Both are generated rather than hand-drawn:
+
+```bash
+npm run assets -- --shot path/to/overview.png   # icons, then the share image around that screenshot
+```
+
+Each route sets its own title, description and Open Graph tags through `usePageMeta` (`src/lib/page-meta.ts`) with the copy in `src/components/layout/nav.ts`, so a link to `/products` previews as products rather than as the overview. The theme colour meta tag follows the selected theme.

@@ -24,6 +24,8 @@ interface ThemeValue {
 
 const ThemeContext = createContext<ThemeValue | null>(null);
 
+const THEME_COLOR: Record<Theme, string> = { dark: '#08090b', light: '#f5f6f7' };
+
 const initialTheme = (): Theme => {
   const stored = window.localStorage.getItem(THEME_KEY);
   if (stored === 'dark' || stored === 'light') return stored;
@@ -43,6 +45,8 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
     window.localStorage.setItem(THEME_KEY, theme);
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', THEME_COLOR[theme]);
   }, [theme]);
 
   useEffect(() => {

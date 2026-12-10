@@ -5,6 +5,9 @@ import { useAuth } from '../state/auth';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Field';
 import { Switch } from '../components/ui/Switch';
+import { BrandMark } from '../components/BrandMark';
+import { LOGIN_META, metaTitle } from '../components/layout/nav';
+import { usePageMeta } from '../lib/page-meta';
 
 export const LoginPage = () => {
   const { signIn, username } = useAuth();
@@ -15,6 +18,7 @@ export const LoginPage = () => {
   const [remember, setRemember] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  usePageMeta({ title: metaTitle(LOGIN_META), description: LOGIN_META.description });
 
   const from = (location.state as { from?: string } | null)?.from ?? '/';
 
@@ -39,7 +43,7 @@ export const LoginPage = () => {
       <section className="login-art">
         <div className="login-art-inner">
           <div className="brand brand-lg">
-            <span className="brand-mark">M</span>
+            <BrandMark size={38} />
             <span className="brand-text">
               <span className="brand-name">Meridian</span>
               <span className="brand-sub">Operations console</span>

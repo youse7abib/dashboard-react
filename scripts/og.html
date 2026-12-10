@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1200px; height: 630px; }
+      body {
+        position: relative;
+        overflow: hidden;
+        background: #08090b;
+        color: #e9edf1;
+        font-family: 'Inter', system-ui, sans-serif;
+        display: flex;
+        align-items: center;
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+        background-size: 56px 56px;
+        mask-image: radial-gradient(circle at 26% 40%, black, transparent 82%);
+      }
+      .glow {
+        position: absolute;
+        width: 780px;
+        height: 780px;
+        left: -280px;
+        top: -330px;
+        border-radius: 999px;
+        background: radial-gradient(circle, rgba(94, 234, 212, 0.16), transparent 66%);
+      }
+      .glow-2 {
+        position: absolute;
+        width: 620px;
+        height: 620px;
+        right: -180px;
+        bottom: -300px;
+        border-radius: 999px;
+        background: radial-gradient(circle, rgba(96, 165, 250, 0.14), transparent 68%);
+      }
+      .left {
+        position: relative;
+        width: 560px;
+        padding-left: 72px;
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+      }
+      .brand { display: flex; align-items: center; gap: 14px; }
+      .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+      .brand-name { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
+      .brand-sub {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #7d8792;
+        margin-top: 3px;
+      }
+      h1 {
+        font-size: 43px;
+        line-height: 1.14;
+        font-weight: 600;
+        letter-spacing: -0.032em;
+      }
+      h1 span { color: #5eead4; }
+      .sub {
+        font-size: 16px;
+        line-height: 1.55;
+        color: #9aa4af;
+        max-width: 430px;
+      }
+      .stack {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #6f7a85;
+      }
+      .dot { width: 4px; height: 4px; border-radius: 999px; background: #3d454e; }
+      .shot {
+        position: absolute;
+        right: -96px;
+        top: 84px;
+        width: 800px;
+        border-radius: 16px;
+        border: 1px solid #262b32;
+        box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.03);
+        overflow: hidden;
+        background: #101317;
+      }
+      .shot img { display: block; width: 100%; }
+      .fade {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(100deg, #08090b 6%, rgba(8, 9, 11, 0.72) 32%, rgba(8, 9, 11, 0) 62%);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow"></div>
+    <div class="glow-2"></div>
+    <div class="grid"></div>
+    <div class="shot"><img id="shot" alt="" /></div>
+    <div class="fade"></div>
+    <div class="left">
+      <div class="brand">
+        <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7.5" fill="#5eead4" />
+          <path d="M9 22.6V10.2L16 17.4L23 10.2V22.6" fill="none" stroke="#04211d" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Meridian</span>
+          <span class="brand-sub">Operations console</span>
+        </div>
+      </div>
+      <h1>Every number here is computed from <span>the records themselves.</span></h1>
+      <p class="sub">
+        Products, orders, clients and posts in one console, with charts, totals and lifetime value that
+        rebuild the moment a record changes.
+      </p>
+      <div class="stack">
+        <span>React 19</span>
+        <span class="dot"></span>
+        <span>TypeScript</span>
+        <span class="dot"></span>
+        <span>Vite</span>
+      </div>
+    </div>
+  </body>
+</html>

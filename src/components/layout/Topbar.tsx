@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, LogOut, Menu, Moon, Search, Settings, Sun, User } from 'lucide-react';
-import { PAGE_TITLES } from './nav';
+import { NOT_FOUND_META, PAGE_META } from './nav';
 import { useTheme } from '../../state/theme';
 import { useAuth } from '../../state/auth';
 import { useAppData } from '../../state/app-data';
@@ -25,7 +25,7 @@ export const Topbar = ({ onMenu, onSearch }: { onMenu: () => void; onSearch: () 
     return () => document.removeEventListener('mousedown', handler);
   }, [menuOpen]);
 
-  const title = PAGE_TITLES[location.pathname] ?? 'Not found';
+  const title = (PAGE_META[location.pathname] ?? NOT_FOUND_META).label;
 
   return (
     <header className="topbar">

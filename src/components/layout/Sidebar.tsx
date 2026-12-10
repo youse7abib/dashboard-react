@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import { LogOut, X } from 'lucide-react';
 import { NAV_ITEMS } from './nav';
+import { BrandMark } from '../BrandMark';
 import { useAuth } from '../../state/auth';
 import { useAppData } from '../../state/app-data';
 import { cx, initials } from '../../lib/format';
@@ -18,7 +19,7 @@ export const Sidebar = ({ open, onClose }: { open: boolean; onClose: () => void 
       <aside className={cx('sidebar', open && 'sidebar-open')}>
         <div className="sidebar-head">
           <div className="brand">
-            <span className="brand-mark">M</span>
+            <BrandMark />
             <span className="brand-text">
               <span className="brand-name">Meridian</span>
               <span className="brand-sub">Operations console</span>
